@@ -1,0 +1,29 @@
+<div class="mf7-overflow-hidden mf7-w-full lg:mf7-w-[400px] mf7-h-fit mf7-flex mf7-flex-col mf7-gap-spacing-md lg:mf7-p-spacing-pop mf7-p-[30px]"
+    tabindex="-1">
+    <div *ngIf="data.showCloseButton" class="mf7-flex mf7-w-full mf7-justify-end" >
+        <img class="mf7-w-[24px] mf7-h-[24px] mf7-cursor-pointer" src='./assets/img/users/close.svg' (click)="close()" alt="">
+    </div>
+    <div class="mf7-flex mf7-flex-col mf7-items-center">
+        <img *ngIf="getIconUrl(data.iconType)" [src]="getIconUrl(data.iconType)" alt="">
+    </div>
+    <div class="mf7-flex mf7-w-full mf7-flex-col mf7-gap-[40px] mf7-items-center">
+        <div class="mf7-flex mf7-flex-col mf7-gap-spacing-lg mf7-justify-center mf7-w-full mf7-items-center">
+            <div class="mf7-font-bold mf7-text-md mf7-text-[#FFFFFF] mf7-text-center">{{ data.title }}</div>
+            <div class="mf7-font-medium mf7-text-base lg:mf7-text-xs mf7-text-[#A9B0C1] mf7-w-full mf7-text-center leading"
+                [innerHTML]="getSanitizedMessage()">
+            </div>
+        </div>
+        <div class="mf7-flex mf7-flex-col mf7-gap-y-4 mf7-w-full">
+            <button *ngIf="data.showPrimaryButton"
+                class="mf7-w-full mf7-h-[56px] mf7-bg-[#925AF5] hover:mf7-bg-[#A87BF7] mf7-text-neutral-light06 mf7-font-bold mf7-text-xs mf7-rounded-xs mf7-text-center mf7-py-4"
+                (click)="primaryAction()">
+                {{ data.primaryButtonText }}
+            </button>
+            <button *ngIf="data.showSecondaryButton"
+                class="mf7-w-full mf7-h-[56px] mf7-text-interaction-light mf7-font-bold mf7-text-2xs"
+                (click)="secondaryAction()">
+                {{ data.secondaryButtonText }}
+            </button>
+        </div>
+    </div>
+</div>

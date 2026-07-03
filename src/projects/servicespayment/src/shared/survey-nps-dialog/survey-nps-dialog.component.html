@@ -1,0 +1,82 @@
+<div
+  class="mf9-w-full mf9-h-fit mf9-flex mf9-flex-col mf9-gap-8 container-dialog"
+  tabindex="-1"
+>
+  <div class="mf9-flex mf9-w-full mf9-justify-end">
+    <img
+      class="mf9-w-[24px] mf9-h-[24px] mf9-cursor-pointer"
+      (click)="close()"
+      src="./assets/img/users/close.svg"
+      alt="Close"
+    />
+  </div>
+  <div class="mf9-flex mf9-w-full mf9-flex-col mf9-gap-6 mf9-items-center">
+    <div
+      class="mf9-flex mf9-flex-col mf9-gap-spacing-lg mf9-justify-center mf9-w-full mf9-items-center"
+    >
+      <span
+        class="mf9-font-bold lg:mf9-text-md mf9-text-sm title mf9-text-center"
+        >{{ data.desGrupo }}
+      </span>
+      <span class="mf9-font-medium question-text mf9-w-full mf9-text-start">
+        {{ data.desQuestion }}
+      </span>
+    </div>
+    <div class="mf9-flex mf9-flex-col mf9-w-full lg:mf9-gap-6 mf9-gap-4">
+      <div
+        class="mf9-flex mf9-justify-between mf9-items-center mf9-gap-2 mf9-w-full"
+      >
+        <p class="probable lg:mf9-text-2xs mf9-text-3xs">Nada probable</p>
+        <p class="no-probable lg:mf9-text-2xs mf9-text-3xs">Muy probable</p>
+      </div>
+      <div
+        class="mf9-flex mf9-justify-between mf9-flex-wrap mf9-items-center mf9-w-full"
+      >
+        <button
+          *ngFor="let number of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
+          (click)="selectValue(number)"
+          class="casillas"
+          [class.selected]="selectedNumber === number"
+        >
+          {{ number }}
+        </button>
+      </div>
+      <div
+        *ngIf="isSelectNumber"
+        class="mf9-mt-4 mf9-flex mf9-flex-col mf9-gap-4"
+      >
+        <label class="title mf9-text-xs">
+          {{ question }}
+        </label>
+
+        <div class="mf9-relative mf9-w-full">
+          <textarea
+            [(ngModel)]="comment"
+            maxlength="500"
+            (input)="handleCommentInput($event)"
+            spellcheck="false"
+            appSingleSpace
+            appNoAutocomplete
+            class="height mf9-w-full mf9-rounded-xs mf9-bg-[#FFFFFF] mf9-bg-opacity-10 mf9-text-4xs mf9-outline-none focus:mf9-ring focus:mf9-ring-interaction-light focus:mf9-ring-inset mf9-peer mf9-p-4 input-text"
+            autocomplete="off"
+            placeholder="Déjanos tu comentario"
+          ></textarea>
+
+          <label
+            class="mf9-absolute mf9-right-3 bottom mf9-text-neutral-light mf9-text-3xs mf9-font-regular"
+          >
+            {{ comment.length || 0 }}/500
+          </label>
+        </div>
+      </div>
+
+      <button
+        (click)="sendComment()"
+        [disabled]="!comment || comment.length < 5"
+        class="mf9-w-full mf9-h-[56px] mf9-bg-[#925AF5] hover:mf9-bg-[#A87BF7] mf9-text-white mf9-rounded-xs mf9-text-xs mf9-font-bold mf9-py-2 mf9-px-6"
+      >
+        Enviar
+      </button>
+    </div>
+  </div>
+</div>

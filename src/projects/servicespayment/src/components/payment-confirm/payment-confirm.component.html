@@ -1,0 +1,72 @@
+<app-banbif-bxi-ui-title (breadcrumbClicked)="onBreadcrumbClicked($event)" [title]="'Verificar datos del pago'" [origin]="origin()" [hideImage]="true" (goBack)="goBack()"></app-banbif-bxi-ui-title>
+
+<button (click)="goBack()"
+    class="mf7-hidden lg:mf7-flex mf7-gap-2 mf7-font-bold mf7-text-interaction-light mf7-text-2xs mf7-items-center mf7-w-fit mf7-pl-10">
+    <img src="./assets/img/other-accounts/back.svg" alt="">
+    <span>Volver</span>
+</button>
+<div
+    class="mf7-h-[calc(100vh-100px)] mf7-space-y-6 mf7-flex mf7-flex-col lg:mf7-flex-row mf7-text-white mf7-w-full lg:mf7-w-full mf7-bg-neutral-dark04 mf7-p-0 lg:mf7-p-0 mf7-z-[21] lg:mf7-gap-[24px] mf7-px-4 lg:mf7-px-10 mf7-pb-[121px] lg:mf7-max-h-[100vh] lg:mf7-justify-center mf7-justify-normal">
+    
+    <div class="custom-mobile-margin mf7-z-30">
+        <form [formGroup]="formGroup">
+            <div
+                class="mf7-w-full lg:mf7-h-fit lg:mf7-w-[540px] mf7-pt-spacing-xs lg:mf7-px-0 mf7-pb-5 mf7-flex mf7-flex-col mf7-gap-6">
+                <div class="mf7-p-4 lg:mf7-p-6 mf7-bg-light-dark02 mf7-rounded-xs">
+                    <app-banbif-bxi-ui-forms-design [formData]="formData()" />
+                </div>
+                <div *ngIf="idFrequentOperation() <= 0"
+                    class="mf7-relative mf7-flex mf7-flex-col mf7-justify-center mf7-w-full mf7-h-auto mf7-p-4 mf7-overflow-hidden mf7-bg-light-dark02 mf7-rounded-xs lg:mf7-p-6 mf7-gap-spacing-md">
+                    <div class="mf7-flex mf7-items-center mf7-justify-between mf7-py-2">
+                        <span>Guardar como operación frecuente</span>
+                        <div class="mf7-flex mf7-items-center">
+                            <label class="mf7-relative mf7-inline-flex mf7-items-center mf7-cursor-pointer">
+                                <input class="mf7-sr-only mf7-peer" type="checkbox"
+                                    formControlName="isFrequentOperation">
+                                <div
+                                    class="mf7-h-[18px] mf7-bg-[#8C95AB] mf7-rounded-md mf7-w-[35px] peer-focus:mf7-outline-none mf7-peer peer-checked:mf7-bg-interaction-light">
+                                </div>
+                                <div
+                                    class="mf7-absolute mf7-left-0.5 mf7-top-0.5 mf7-w-[14px] mf7-h-[14px] mf7-bg-white mf7-rounded-full mf7-transition-transform peer-checked:mf7-translate-x-[17px]">
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    <div *ngIf="isFrequentOperation"
+                        class="mf7-flex mf7-items-center mf7-justify-between mf7-gap-spacing-md">
+                        <div class="mf7-relative mf7-w-full">
+                            <input *ngIf="isMac;else windows" formControlName="frequentOperationName" appOnlyTextMac maxlength="30" #frequentInput
+                                class="ios-cursor mf7-h-[100%] mf7-w-full mf7-rounded-xs mf7-bg-[#FFFFFF] mf7-bg-opacity-10 mf7-outline-none focus:mf7-ring focus:mf7-ring-interaction-light focus:mf7-ring-inset mf7-text-neutral-light06 mf7-input-text mf7-peer mf7-pt-[24px] mf7-pb-[10px] mf7-pl-[12px] max-length"
+                                id="frequentOperationEnabled" type="text" autocomplete="off" placeholder=" " name="noop_field" autocorrect="off" autocapitalize="off" spellcheck="false">
+
+                            <ng-template #windows>
+                                <input  formControlName="frequentOperationName" appOnlyText maxlength="30" #frequentInput
+                                class="ios-cursor mf7-h-[100%] mf7-w-full mf7-rounded-xs mf7-bg-[#FFFFFF] mf7-bg-opacity-10 mf7-outline-none focus:mf7-ring focus:mf7-ring-interaction-light focus:mf7-ring-inset mf7-text-neutral-light06 mf7-input-text mf7-peer mf7-pt-[24px] mf7-pb-[10px] mf7-pl-[12px] max-length"
+                                id="frequentOperationEnabled" type="text" autocomplete="off" placeholder=" " name="noop_field" autocorrect="off" autocapitalize="off" spellcheck="false">
+                            </ng-template>
+
+                            <label
+                                class="mf7-absolute mf7-left-[12px] mf7-top-[24px] mf7-text-neutral-light mf7-text-3xs mf7-font-regular transition-all duration-200 peer-placeholder-shown:mf7-top-[24px] peer-placeholder-shown:mf7-text-neutral-light06 peer-focus:mf7-top-[12px] peer-focus:mf7-text-interaction-light"
+                                for="frequentOperationEnabled">
+                                Nombre de la operación frecuente
+                            </label>
+                            <label for=""
+                                class="mf7-absolute mf7-right-3 mf7-leading-[21px] mf7-text-neutral-light mf7-text-3xs mf7-font-regular mf7-bottom-0 mf7-top-[17.5px]">
+                                {{ (frequentOperationName.length).toString().padStart(2, '0') }}/30
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 120px !important;" *ngIf="idFrequentOperation() <= 0"
+                    class="mf7-relative mf7-flex mf7-w-full mf7-p-4 mf7-overflow-hidden mf7-bg-[#DFF9FF] mf7-rounded-xs lg:mf7-p-6 mf7-gap-4 mf7-items-center mf7-mb-5">
+                    <img class="mf7-w-[32px] mf7-h-[32px] lg:mf7-w-[40px] lg:mf7-h-[40px]"
+                        src="./assets/img/other-accounts/key-2.svg" alt="">
+                    <p class="mf7-text-neutral-dark02 mf7-text-3xs lg:mf7-text-2xs">
+                        Esta operación se confirmará con tu Token Digital.</p>
+                </div>
+            </div>
+        </form>
+    </div>
+    <app-banbif-bxi-ui-action-buttons [confirmButtonText]="'Confirmar'" [disableConfirm]="!formGroup.valid"
+        (onConfirm)="goContinue()" [verticalReverse]="true" (onCancelClick)="btnCancel()"/>
+</div>

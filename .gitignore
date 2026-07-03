@@ -1,0 +1,14 @@
+tmp/
+.terraform/
+.terraform.lock.hcl
+terraform.tfstate
+terraform.tfstate.backup
+.terraform.tfstate.lock.info
+.scripts/
+config.remote.tfbackend
+passwd
+.kitchen/
+.terraform.d/
+Gemfile.lock
+terraform.tfstate.d/
+output.txt

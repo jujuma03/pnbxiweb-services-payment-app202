@@ -1,0 +1,41 @@
+<div class="mf7-relative">
+  <div #container tabindex="0"
+    class="mf7-flex mf7-items-center mf7-justify-between mf7-w-full mf7-p-4 mf7-bg-light-dark02 mf7-rounded-xs"
+    [ngClass]="{
+      'mf7-cursor-pointer focus:mf7-border-2 focus:mf7-border-interaction-light':
+        !isSingleItem,
+      'mf7-cursor-auto': isSingleItem
+    }" (click)="toggleOpen()">
+    <span class="lg:mf7-text-2xs mf7-text-3xs" [ngClass]="{
+        'mf7-text-neutral-light06': isSingleItem,
+        'mf7-text-white': !isSingleItem && (selectedItem() || isOpen()),
+        'mf7-text-neutral-light': !isSingleItem && !selectedItem() && !isOpen()
+      }">
+      {{ isSingleItem ? listItems()[0].description : selectedLabel() }}
+    </span>
+
+    <img *ngIf="!isSingleItem" [src]="
+    isOpen()
+      ? '/assets/img/products/arrow-top.svg'
+      : '/assets/img/products/arrow-bottom.svg' " alt="Desplegar" class="w-[24px] h-[24px]" />
+  </div>
+
+  <div *ngIf="isOpen()"
+    class="list_movements mf7-flex mf7-flex-col mf7-gap-0 mf7-bg-light-dark02 mf7-rounded-bl-xs mf7-rounded-xs mf7-mt-2 mf7-max-h-[341px] mf7-overflow-y-auto dropdown-panel">
+    <ng-container *ngFor="let item of listItems(); let i = index" class="select-btn">
+      <div *ngIf="i !== 0" class="mf7-w-full mf7-pl-4 mf7-pr-4">
+        <div class="mf7-w-full mf7-bg-[#FFFFFF] mf7-h-[1px] mf7-flex mf7-opacity-10"></div>
+      </div>
+
+      <div
+        class="mf7-w-full mf7-flex mf7-items-center mf7-gap-3 mf7-py-4 mf7-px-4 mf7-hover:bg-neutral-dark02 mf7-active:bg-neutral-dark mf7-cursor-pointer"
+        (click)="onSelect(item)">
+        <input type="radio" class="custom-radio" [value]="item.code" [checked]="selectedItem()?.code === item.code"
+          [disabled]="isSingleItem" />
+        <span class="mf7-text-white mf7-font-medium lg:mf7-text-xs mf7-text-2xs">
+          {{ item.description }}
+        </span>
+      </div>
+    </ng-container>
+  </div>
+</div>

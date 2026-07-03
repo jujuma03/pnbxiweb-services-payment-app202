@@ -1,0 +1,65 @@
+<div class="mf7-flex-col mf7-gap-4 mf7-py-4 title" #breadcrumbContainer>
+  <div class="mf7-hidden lg:mf7-block">
+    <div
+      class="mf7-flex mf7-flex-row mf7-items-center mf7-gap-1 mf7-font-regular mf7-text-3xs mf7-text-neutral-light06"
+    >
+      <ng-container
+        *ngFor="let breadcrumb of breadcrumbs$ | async; let last = last"
+      >
+        <div
+          class="mf7-w-auto mf7-flex mf7-leading-[21px] mf7-cursor-pointer mf7-hover:underline mf7-active:bg-[#FFFFFF1A] mf7-active:text-white mf7-focus:border-[2px] mf7-focus:border-brand-medium"
+          *ngIf="!last"
+          (click)="handleClick($event, breadcrumb)"
+          [ngClass]="{ 'mf7-text-[#8C95AB]': !last }"
+        >
+          {{ breadcrumb.label }}
+        </div>
+
+
+        <div class="mf7-flex mf7-w-auto" *ngIf="!last">
+          <img src="/assets/img/products/nav-r.svg" alt="" />
+        </div>
+
+        <div *ngIf="viewDrop && breadcrumb.label === '...'" class="dropdown-menu" #dropdownMenu>
+            <div class="dropdown-item mf7-cursor-pointer border-b" [routerLink]="urlTarget">{{textBreadCrumb}}</div>
+            <div class="dropdown-item second-item mf7-cursor-pointer" [routerLink]="urlServices">Pago de servicios</div>
+        </div>
+
+        <div
+          *ngIf="last"
+          class="mf7-flex mf7-w-auto mf7-leading-[21px] mf7-text-white"
+        >
+          {{ breadcrumb.label }}
+        </div>
+      </ng-container>
+    </div>
+  </div>
+  <div>
+    <button
+      (click)="goBack.emit()"
+      class="mf7-flex lg:mf7-hidden mf7-w-fit mf7-gap-2 mf7-font-bold mf7-text-interaction-light mf7-text-2xs mf7-items-center width-fit"
+    >
+      <img src="./assets/img/other-accounts/back.svg" alt="" />
+      <div>Volver</div>
+    </button>
+    <div class="mf7-flex mf7-items-center mt-4">
+      <span
+        class="lg:mf7-flex mf7-items-center mf7-justify-start mf7-pl-0 mf7-font-semibold mf7-text-neutral-light06 margin-space mf7-w-fit lg:mf7-text-md mf7-text-sm"
+      >
+        {{ title }}</span
+      >
+      <img
+        *ngIf="!hideImage"
+        (click)="viewTooltip()"
+        class="mf7-ml-3 lg:mf7-mt-4 mf7-mt-0 mf7-cursor-pointer"
+        width="24"
+        height="24"
+        src="./assets/img/loan/qa-p.svg"
+        alt=""
+      />
+    </div>
+  </div>
+</div>
+<div
+  class="mf7-w-auto mf7-bg-[#FFFFFF] mf7-h-[1px] mf7-hidden lg:mf7-flex mf7-mb-10 mf7-opacity-10 mf7-mx-10"
+></div>

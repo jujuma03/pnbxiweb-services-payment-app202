@@ -1,0 +1,8 @@
+{
+  "/bxipn/api": {
+    "target": "https://digitalchannels-apig.qa.banbif.com.pe",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

@@ -1,0 +1,28 @@
+<div class="mf7-overflow-hidden mf7-w-full lg:mf7-w-[400px] mf7-h-fit mf7-flex mf7-flex-col mf7-gap-spacing-md lg:mf7-p-spacing-pop mf7-p-[30px]"
+    tabindex="-1">
+    <div *ngIf="data.showCloseButton" class="mf7-flex mf7-w-full mf7-justify-end" (click)="close()">
+        <img class="mf7-w-[24px] mf7-h-[24px] mf7-cursor-pointer" src='./assets/img/users/close.svg' alt="">
+    </div>
+    <div class="mf7-flex mf7-flex-col mf7-items-center">
+        <img *ngIf="getIconUrl(data.iconType)" [src]="getIconUrl(data.iconType)" alt="">
+    </div>
+    <div class="mf7-flex mf7-w-full mf7-flex-col mf7-gap-[40px] mf7-items-center">
+        <div class="mf7-flex mf7-flex-col mf7-items-center">
+            <div class="mf7-font-bold mf7-text-sm mf7-text-[#FFFFFF] mf7-text-center">
+                ¿Cuáles son los horarios para pagar servicios?
+            </div>
+            <br>
+            <div class="mf7-flex mf7-justify-center">
+                <div class="mf7-font-medium mf7-text-base lg:mf7-text-xs mf7-text-[#A9B0C1] mf7-text-left leading">
+                    <p class="mf7-text-center">Puedes pagar de lunes a domingo, entre 5:00 a. m. y 10:30 p. m.</p>
+                </div>
+            </div>
+        </div>
+        <div class="mf7-flex mf7-flex-col mf7-gap-y-4 mf7-w-full">
+            <button *ngIf="data.showPrimaryButton" (click)="primaryAction()"
+                class="mf7-w-full mf7-h-[56px] mf7-bg-[#925AF5] hover:mf7-bg-[#A87BF7] mf7-text-neutral-light06 mf7-font-bold mf7-text-xs mf7-rounded-xs mf7-text-center mf7-py-4">
+                {{ data.primaryButtonText }}
+            </button>
+        </div>
+    </div>
+</div>

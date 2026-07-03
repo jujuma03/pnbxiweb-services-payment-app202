@@ -1,0 +1,38 @@
+<div *ngIf="showSpinner()" class="flex justify-center items-center h-full">
+    <img width="80" height="80" src="./assets/img/home/icon-spinner.svg" alt="">
+</div>
+<div *ngIf="!showSpinner()"
+    class="mf7-w-full lg:mf7-w-[438px] mf7-bg-[#2D323E] mf7-h-fit mf7-rounded-md mf7-flex mf7-flex-col mf7-gap-spacing-md lg:mf7-p-spacing-2xl view-token-content">
+    <h2 class="mf7-text-md mf7-font-semibold mf7-text-white mf7-text-center">¿Dónde encontrar tu Token Digital?</h2>
+    <div class="flex justify-center my-8">
+        <img [src]="slides[currentIndex()].image" alt="" class="rounded-lg shadow-md w-64 mt-5 image">
+    </div>
+    <!-- Navigation Buttons -->
+    <div class="mfp-flex mfp-justify-center mfp-mt-4 mfp-space-x-2">
+        <button *ngFor="let slide of slides; let i = index" (click)="goToSlide(i)" [ngClass]="{
+        'mfp-bg-white mfp-w-6': currentIndex() === i,
+        'mfp-bg-gray-400 mfp-w-3': currentIndex() !== i
+      }" class="mfp-h-[3px] mfp-rounded-full mfp-transition-all mfp-duration-300"></button>
+    </div>
+    <!-- Previous and Next Buttons -->
+    <button (click)="prevSlide()"
+        class="mfp-absolute mfp-top-1/2 mfp-left-2 mfp-transform mfp--translate-y-1/2 mfp-bg-white mfp-p-2 mfp-rounded-full mfp-shadow-md hover:mfp-bg-gray-200 mfp-hidden">
+        &#10094;
+    </button>
+    <button (click)="nextSlide()"
+        class="mfp-absolute mfp-top-1/2 mfp-right-2 mfp-transform mfp--translate-y-1/2 mfp-bg-white mfp-p-2 mfp-rounded-full mfp-shadow-md hover:mfp-bg-gray-200 mfp-hidden">
+        &#10095;
+    </button>
+    <div class="mf7-mt-4 mf7-flex mf7-justify-center">
+        <p class="mf7-text-2xs mf7-text-neutral-light02 description line-height">
+            {{slides[currentIndex()].id }}</p>
+        <p class="mf7-text-2xs mf7-text-neutral-light02 mf7-text-center description line-height">
+            {{slides[currentIndex()].text }}</p>
+    </div>
+    <div class="button-close">
+        <button (click)="close()"
+            class="mf7-w-full mf7-h-[56px] mf7-bg-[#925AF5] hover:mf7-bg-[#A87BF7] mf7-text-white mf7-font-bold mf7-rounded-xs disabled:mf7-bg-[#424651] mf7-text-xs">
+            Entendido
+        </button>
+    </div>
+</div>

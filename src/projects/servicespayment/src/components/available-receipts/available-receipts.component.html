@@ -1,0 +1,117 @@
+<app-banbif-bxi-ui-title [title]="'Pagar servicio'" [hideImage]="true" (goBack)="goBack()"></app-banbif-bxi-ui-title>
+
+<div translate="no"
+  class="mf7-w-full mf7-flex mf7-gap-[24px] lg:mf7-flex-row mf7-flex-col mf7-bg-neutral-dark04 lg:mf7-px-10 mf7-px-4">
+  <div class="mf7-flex mf7-flex-col mf7-w-full lg:mf7-w-1/2 mf7-gap-spacing-lg">
+    <div class="mf7-flex mf7-flex-col mf7-items-center mf7-text-center mf7-gap-1">
+      <h2 class="mf7-text-white mf7-text-sm lg:mf7-text-md mf7-font-semibold">
+        {{ listDebts()[0].company.name || 'Nombre del servicio' }}
+      </h2>
+      <ng-container *ngIf="listDebts().length > 0">
+        <ng-container *ngIf="listDebts()[0] as firstDebt">
+          <p *ngIf="!paymentNoData() && firstDebt.additionalData && firstDebt.additionalData.length > 0"
+            class="mf7-text-neutral-light02 lg:mf7-text-xs mf7-text-2xs mf7-mt-2">
+            {{ firstDebt.additionalData[0].value || 'Nombre del cliente' }}
+          </p>
+        </ng-container>
+      </ng-container>
+      <p *ngIf="!paymentNoData()" class="mf7-text-neutral-light02 lg:mf7-text-xs mf7-text-2xs mf7-mt-[6px]">
+        {{ supplyNumberInput() || 'Codigo del servicio' }}
+      </p>
+    </div>
+    <div class="mf7-flex mf7-flex-col mf7-gap-4">
+      <span class="mf7-text-white mf7-font-medium mf7-text-2xs">
+        {{ paymentNoData() ? 'Ingresa los datos manualmente' : 'Recibos disponibles' }}
+      </span>
+      <div *ngIf="!paymentNoData()"
+        class="list_movements size-laptop mf7-flex mf7-flex-col mf7-w-full mf7-bg-[#141925] mf7-rounded-xs mf7-max-h-[360px] mf7-overflow-y-auto">
+        <ng-container *ngFor="
+            let item of showAllReceipts()
+              ? listDebts()
+              : listDebts().slice(0, 4);
+            let i = index
+          ">
+          <div *ngIf="i > 0" class="mf7-bg-[#FFFFFF] mf7-h-[1px] mf7-opacity-10 mf7-my-[6px]">
+            <h1>a</h1>
+          </div>
+          <div class="mf7-flex mf7-items-center mf7-justify-between mf7-w-full mf7-py-2">
+            <div class="mf7-flex mf7-items-center mf7-gap-3 mf7-pt-[2px] mf7-w-3/4">
+              <div class="position-button">
+                <input [ngClass]="{
+                    'mf7-cursor-pointer': isSameDateAsFirst(item),
+                    'mf7-cursor-default': !isSameDateAsFirst(item),
+                  }" type="radio" name="item" class="custom-radio mf7-mt-[4px]" [disabled]="!isSameDateAsFirst(item) && i !== 0"
+                  [checked]="selectedIndex === i" (change)="onSelectDebt(i)" />
+              </div>
+              <div class="mf7-flex mf7-flex-col mf7-gap-0">
+                <span class="mf7-text-[16px] mf7-mt-0 mf7-pt-0" [ngClass]="{
+                    'mf7-text-neutral-medium': !isSameDateAsFirst(item),
+                    'mf7-text-white': isSameDateAsFirst(item),
+                  }">
+                  {{ item.document.number }}</span>
+                <span class="mf7-text-[14px]" [ngClass]="{
+                    'mf7-text-neutral-medium': !isSameDateAsFirst(item),
+                    'mf7-text-neutral-light02': isSameDateAsFirst(item),
+                  }">
+                  Vence el {{ item.expirationDateFormat }}</span>
+              </div>
+            </div>
+            <div class="mf7-w-1/4 mf7-text-right">
+              <span class="mf7-text-white mf7-text-[16px]" [ngClass]="{
+                  'mf7-text-neutral-medium': !isSameDateAsFirst(item),
+                  'mf7-text-white': isSameDateAsFirst(item),
+                }">
+                {{ item.currency === 'SOL' ? 'S/' : 'US$' }}
+                {{ item.DestinationTotalAmountFormat }}</span>
+              <!-- | number: '1.2-2':'en-US' -->
+            </div>
+          </div>
+        </ng-container>
+        <div *ngIf="listDebts().length > 4" class="mf7-text-center">
+          <div *ngIf="!showAllReceipts()">
+            <button (click)="toggleShowReceipts(true); loadTagShowAllReceipt()"
+              class="mf7-text-[#A88BFE] mf7-text-2xs mf7-font-medium mf7-text-[16px]">
+              Ver más
+            </button>
+          </div>
+          <div *ngIf="showAllReceipts()">
+            <button (click)="toggleShowReceipts(false); loadTagShowAllReceipt()"
+              class="mf7-text-[#A88BFE] mf7-text-2xs mf7-font-medium mf7-text-[16px]">
+              Ver menos
+            </button>
+          </div>
+        </div>
+      </div>
+      <form [formGroup]="clientForm" *ngIf="paymentNoData()">
+        <div class="mf7-relative mf7-w-full mf7-mt-3">
+          <input id="documentNumberNoData" maxlength="12" (keydown.space)="$event.preventDefault()"
+            formControlName="documentNumberNoData" appAlphanumericNoSpaces
+            class="mf7-h-[100%] mf7-w-full mf7-rounded-xs mf7-bg-[#FFFFFF] mf7-bg-opacity-10 mf7-outline-none mf7-text-neutral-light06 mf7-pt-[24px] mf7-pb-[13px] mf7-pl-[12px] mf7-pr-[12px] mf7-caret-interaction-light focus:mf7-ring focus:mf7-ring-interaction-light"
+            type="text" autocomplete="off" placeholder=" " />
+
+          <label for="documentNumberNoData"
+            class="mf7-absolute mf7-left-[12px] mf7-top-[24px] transition-all duration-200">DNI / RUC / C.E</label>
+        </div>
+        <div class="mf7-relative mf7-w-full mf7-mt-3">
+          <input *ngIf="isMac;else windows" id="clientNameNoData" formControlName="clientNameNoData" appAlphanumericMac
+            maxlength="50"
+            class="mf7-h-[100%] mf7-w-full mf7-rounded-xs mf7-bg-[#FFFFFF] mf7-bg-opacity-10 mf7-outline-none mf7-text-neutral-light06 mf7-pt-[24px] mf7-pb-[13px] mf7-pl-[12px] mf7-pr-[12px] mf7-caret-interaction-light focus:mf7-ring focus:mf7-ring-interaction-light"
+            type="text" autocomplete="off" placeholder=" " />
+
+          <ng-template #windows>
+            <input id="clientNameNoData" formControlName="clientNameNoData" appAlphanumeric maxlength="50"
+              class="mf7-h-[100%] mf7-w-full mf7-rounded-xs mf7-bg-[#FFFFFF] mf7-bg-opacity-10 mf7-outline-none mf7-text-neutral-light06 mf7-pt-[24px] mf7-pb-[13px] mf7-pl-[12px] mf7-pr-[12px] mf7-caret-interaction-light focus:mf7-ring focus:mf7-ring-interaction-light"
+              type="text" autocomplete="off" placeholder=" ">
+          </ng-template>
+          <label class="mf7-absolute mf7-left-[12px] mf7-top-[24px] transition-all duration-200"
+            for="clientNameNoData">Nombre Cliente / Razón Social</label>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div style="padding-bottom: 100px" class="mf7-w-full lg:mf7-w-1/2 mf7-gap-spacing-md lg:mf7-p-0">
+    <app-banbif-bxi-ui-message />
+  </div>
+</div>
+<app-banbif-bxi-ui-action-buttons [disableConfirm]="!isValidFlow()" (onConfirm)="btnContinue()" (onCancelClick)="btnCancel()"/>

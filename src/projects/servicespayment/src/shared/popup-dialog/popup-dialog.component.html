@@ -1,0 +1,20 @@
+<div class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 popup_contain">
+  <div
+    class="relative popup_general mf5-flex mf5-flex-col mf5-justify-between mf5-items-end w-full max-w-[50vh] h-[80vh] bg-white shadow-lg overflow-hidden sm:mf5-max-w-[40vh] sm:mf5-h-[70vh]">
+
+    <button (click)="closeDialog()"
+      class="absolute top-4 right-4 h-[40px] focus:outline-none focus:ring-0 z-20 margin-space">
+      <img src="/assets/img/products/cross_main.svg" alt="Cerrar">
+    </button>
+
+    <div class="absolute bottom-[3rem] left-0 w-full px-4 z-10 bottom-top" style="margin-top: 66vh;">
+      <button (click)="openUrl()"
+        class="w-full h-[56px] text-[18px] bg-interaction-medium text-neutral-light06 font-bold rounded-lg">
+        Abre tu cuenta
+      </button>
+    </div>
+    <div class="relative flex-1 w-full">
+      <img class="object-fill w-full h-full" src="/assets/img/banners/bannerac.jpg" alt="">
+    </div>
+  </div>
+</div>

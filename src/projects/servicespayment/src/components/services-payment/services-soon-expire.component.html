@@ -1,0 +1,190 @@
+<app-banbif-bxi-ui-title [title]="'Pago de servicios'" (goBack)="goBack()"></app-banbif-bxi-ui-title>
+
+<div
+  class="mf7-flex mf7-flex-col lg:mf7-flex-row mf7-text-white mf7-h-fit lg:mf7-w-full lg:mf7-justify-center mf7-bg-neutral-dark04 lg:mf7-p-0 mf7-z-[21] lg:mf7-gap-[24px] lg:mf7-px-10 mf7-pb-[97px] lg:mf7-pb-[121px] mf7-px-0">
+  <div class="mf7-w-full mf7-flex mf7-flex-col lg:mf7-gap-[24px] mf7-gap-spacing-md">
+    <div
+      class="mf7-w-full mf7-flex mf7-gap-[24px] lg:mf7-flex-row mf7-flex-col mf7-bg-[#141925] lg:mf7-p-0 mf7-pl-4 mf7-pr-4">
+      <div *ngIf="!showMfaEnroll()" class="mf7-flex mf7-flex-col mf7-w-full lg:mf7-w-1/2 mf7-gap-spacing-lg">
+        <!-- Buscador INICIO -->
+        <div class="mf7-flex mf7-flex-col mf7-w-full mf7-gap-spacing-md">
+          <div class="mf7-flex mf7-w-full mf7-gap-1">
+            <div class="mf7-w-full">
+              <div class="mf7-relative mf7-w-full">
+                <input *ngIf="isApple; else windows" #searchEmpInput [(ngModel)]="searchTerm" appAlphanumericMac
+                  [readonly]="isInputDisabled()" (ngModelChange)="onSearchChange()" autocomplete="off"
+                  (paste)="onPaste()" id="buscar-emp" name="noop_field" autocorrect="off" autocapitalize="off"
+                  spellcheck="false" type="text" [placeholder]="!isFocused() ? 'Buscar empresa' : ''" maxlength="40"
+                  (focus)="isFocused.set(true)" (blur)="outFocus(false)"
+                  [ngClass]="{ 'border-button': afterSpinnerFocus() }"
+                  class="mf7-outline-none mf7-w-full mf7-px-3 mf7-py-4 mf7-pl-10 mf7-pr-10 mf7-leading-tight mf7-text-neutral-light06 mf7-border-2 mf7-border-transparent mf7-bg-[#ffffff1a] mf7-rounded-xs focus:mf7-border-interaction-light focus:mf7-rounded-xs focus:mf7-border-2 placeholder:mf7-text-neutral-light" />
+
+                <ng-template #windows>
+                  <input #searchEmpInput [(ngModel)]="searchTerm" appAlphanumeric name="noop_field" autocorrect="off"
+                    autocapitalize="off" spellcheck="false" [disabled]="isInputDisabled()"
+                    (ngModelChange)="onSearchChange()" autocomplete="off" id="buscar-emp" type="text"
+                    [placeholder]="!isFocused() ? 'Buscar empresa' : ''" maxlength="40" (paste)="onPaste()"
+                    (focus)="isFocused.set(true)" (blur)="outFocus(false)"
+                    [ngClass]="{ 'border-button': afterSpinnerFocus() }"
+                    class="mf7-outline-none mf7-w-full mf7-px-3 mf7-py-4 mf7-pl-10 mf7-pr-10 mf7-leading-tight mf7-text-neutral-light06 mf7-border-2 mf7-border-transparent mf7-bg-[#ffffff1a] mf7-rounded-xs focus:mf7-border-interaction-light focus:mf7-rounded-xs focus:mf7-border-2 placeholder:mf7-text-neutral-light" />
+                </ng-template>
+                <!-- Icono lupa -->
+                <div class="mf7-absolute mf7-inset-y-0 mf7-left-0 mf7-flex mf7-items-center">
+                  <svg class="mf7-w-5 mf7-h-5 mf7-ml-3 mf7-my-[2px] mf7-text-neutral-light"
+                    xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </div>
+                <!-- Icono de cerrar -->
+                <div *ngIf="(searchTerm() && isFocused()) || afterSpinnerFocus()" (mousedown)="clearSearch()">
+                  <img src="./assets/img/users/close.svg" alt="Cerrar"
+                    class="mf7-absolute mf7-right-3 mf7-bottom-0 mf7-top-[17.5px] mf7-cursor-pointer" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Buscador FIN -->
+
+        <div class="mf7-flex mf7-flex-col mf7-w-full mf7-gap-6" id="rs-busqueda">
+          <!-- BLOQUE COMPLETO DE SCROLL + FLECHAS OCULTO EN BÚSQUEDA -->
+          <div *ngIf=" !selectedCategory() && searchTerm().trim().length === 0 &&hasData()" #categoriesContainer
+            class="mf7-relative mf7-w-full">
+            <!-- Flecha izquierda -->
+            <button (click)="scrollHorizontally('left')" id="scrollLeft"
+              class="mf7-absolute mf7-left-0 mf7-top-0 mf7-bottom-0 mf7-z-10 mf7-flex mf7-items-center mf7-justify-start mf7-w-[80px] mf7-h-[48px]"
+              style="
+                display: none;
+                background: radial-gradient(
+                  circle at 5% 50%,
+                  rgba(20, 25, 37, 1) 0%,
+                  rgba(20, 25, 37, 0.8) 45%,
+                  rgba(20, 25, 37, 0.4) 70%,
+                  rgba(20, 25, 37, 0) 100%
+                );
+              ">
+              <img src="/assets/img/faq/arrow-l.svg" alt="Izquierda" class="mf7-w-[24px] mf7-h-[24px]" />
+            </button>
+
+            <!-- Contenedor scroll horizontal -->
+            <div #scrollContainer id="scrollContainer"
+              class="mf7-flex mf7-justify-start mf7-gap-4 mf7-overflow-x-auto no-scrollbar mf7-scroll-smooth"
+              (scroll)="updateArrowVisibility()">
+              <!-- Recorremos la lista de servicios -->
+              <button *ngFor="let service of categoriesList()" (click)="handleCategoryClick(service)"
+                class="mf7-flex mf7-items-center mf7-justify-center mf7-gap-2 mf7-py-[12px] mf7-px-[36px] mf7-text-white mf7-bg-[#2D323E] mf7-rounded-[32px] mf7-h-[48px] mf7-w-[160px]">
+                <img [src]="getIconPath(service.iconName, service.code)" alt="{{ service.description }}"
+                  class="mf7-w-5 mf7-h-5 mf7-text-purple-400" />
+                <span class="mf7-text-slate-300">
+                  {{ service.description | titlecase }}</span>
+              </button>
+            </div>
+
+            <!-- Flecha derecha -->
+            <button (click)="scrollHorizontally('right')" id="scrollRight"
+              class="mf7-absolute mf7-right-0 mf7-top-0 mf7-bottom-0 mf7-z-10 mf7-w-[80px] mf7-h-[48px] mf7-flex mf7-items-center mf7-justify-end"
+              style="
+                background: radial-gradient(
+                  circle at 95% 50%,
+                  rgba(20, 25, 37, 1) 0%,
+                  rgba(20, 25, 37, 0.8) 45%,
+                  rgba(20, 25, 37, 0.4) 70%,
+                  rgba(20, 25, 37, 0) 100%
+                );
+              ">
+              <img src="/assets/img/faq/nav.svg" alt="Derecha" class="mf7-w-[24px] mf7-h-[24px] mf7-mr-0" />
+            </button>
+          </div>
+
+          <!-- Contenedor de filtro por categoría activo -->
+          <div *ngIf="selectedCategory()"
+            class="mf7-flex mf7-items-center mf7-justify-center mf7-bg-[#2D323E] mf7-rounded-[32px] mf7-px-[16px] mf7-py-[12px] mf7-w-fit">
+            <span
+              class="mf7-text-white mf7-font-bold mf7-text-center mf7-text-ellipsis mf7-whitespace-nowrap mf7-overflow-hidden">
+              {{ selectedCategory() | titlecase }}
+            </span>
+
+            <button (click)="closeCategory()"
+              class="mf7-ml-2 mf7-flex mf7-items-center mf7-justify-center mf7-w-[24px] mf7-h-[24px] mf7-cursor-pointer">
+              <img src="/assets/img/banners/close-2.svg" alt="Cerrar" class="mf7-w-[24px] mf7-h-[24px]" />
+            </button>
+          </div>
+          <!-- Contenedor de Resultados de búsqueda INICIO -->
+          <span *ngIf="
+              ((isSearching() || selectedCategory()) &&
+                filteredCompaniesList().length > 0) ||
+              (searchTerm().trim().length >= 1 && !hasData())
+            "
+            class="mf7-text-white mf7-font-semibold mf7-text-[20px] mf7-leading-[25px] mf7-tracking-[0.05px] mf7-font-[Lato]">
+            Resultados
+          </span>
+
+          <div *ngIf="
+              (isSearching() || selectedCategory()) &&
+              filteredCompaniesList().length > 0
+            "
+            class="mf7-flex mf7-flex-col mf7-items-start mf7-gap-[14px] mf7-w-full mf7-max-h-[58vh] mf7-overflow-y-auto mf7-overflow-x-hidden list_movements"
+            id="deta-busqueda-busqueda">
+            <div *ngFor="let item of filteredCompaniesList()" class="mf7-flex mf7-flex-col mf7-w-full">
+              <div (click)="handleBtnService(item)"
+                class="mf7-flex mf7-items-center mf7-justify-between mf7-w-full mf7-cursor-pointer mf7-gap-[14px]">
+                <div class="mf7-flex mf7-items-center mf7-gap-4 mf7-flex-1">
+                  <div class="mf7-flex mf7-flex-col mf7-justify-center mf7-items-center mf7-flex-none">
+                    <img [src]="getCompanyIconPath(item)" alt="Company Icon" class="mf7-w-[32px] mf7-h-[32px]" />
+                  </div>
+
+                  <!-- Contenedor de texto con max-width ajustable -->
+                  <div class="mf7-flex mf7-flex-col mf7-w-full">
+                    <span
+                      class="mf7-text-white mf7-font-[Lato] mf7-text-[16px] mf7-font-medium mf7-leading-[24px] mf7-tracking-[0.04px] mf7-whitespace-nowrap mf7-overflow-hidden mf7-sm:max-w-[300px] mf7-lg:max-w-[600px] texto-razonsocial">
+                      {{ item.name | titlecase }}
+                    </span>
+
+                    <span
+                      class="mf7-text-[#A9B0C1] mf7-font-[Lato] mf7-text-[14px] mf7-font-medium mf7-leading-[21px] mf7-tracking-[0.035px]">
+                      {{ item.categories[0]?.description }}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="mf7-flex-none">
+                  <img src="/assets/img/faq/nav.svg" alt="Arrow Icon" />
+                </div>
+              </div>
+
+              <div class="mf7-mt-4 mf7-w-full mf7-bg-[#FFFFFF] mf7-h-[1px] mf7-flex mf7-opacity-10"></div>
+            </div>
+          </div>
+
+          <!-- Resultado vacío -->
+          <div *ngIf="
+              searchTerm().trim().length >= 1 &&
+              filteredCompaniesList().length === 0 &&
+              !hasData()
+            "
+            class="mf7-flex mf7-flex-col mf7-items-center mf7-justify-center mf7-w-full mf7-h-[350px] lg:mf7-h-[420px] mf7-bg-[#1f2430] mf7-rounded-xs"
+            style="display: flex; justify-content: center; align-items: center">
+            <img src="/assets/img/server-payment/no-se-enconto.png" alt="No encontrado"
+              class="mf7-w-[120px] mf7-h-[120px] mf7-mb-4" />
+            <span class="mf7-text-[#A9B0C1] mf7-font-[Lato] mf7-text-[18px] mf7-font-medium text-center">
+              No encontramos la empresa "{{ searchTerm() }}"
+            </span>
+          </div>
+          <!-- Contenedor de Resultados de búsqueda FIN -->
+          <app-highlight-companies (handleHighlightService)="handleProminentClick($event)"
+            [filteredCompaniesList]="filteredCompaniesList()" [hasData]="hasData()" [isSearching]="isSearching()"
+            [selectedCategory]="selectedCategory()" [searchTerm]="searchTerm()">
+          </app-highlight-companies>
+
+          <app-recent-operations [isSearching]="isSearching()" [selectedCategory]="selectedCategory()">
+          </app-recent-operations>
+        </div>
+      </div>
+      <app-mfa-validate-enroll *ngIf="showMfaEnroll()"></app-mfa-validate-enroll>
+      <div style="padding-bottom: 100px" class="mf7-w-full lg:mf7-w-1/2 mf7-gap-spacing-md lg:mf7-p-0">
+        <app-banbif-bxi-ui-message />
+      </div>
+    </div>
+  </div>
+</div>

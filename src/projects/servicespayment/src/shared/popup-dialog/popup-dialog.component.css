@@ -1,0 +1,42 @@
+.popup_general {
+    height: 75vh;
+    width: 40vh;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.popup_contain {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+    .contenedor {
+        width: 50vw;
+        height: 25vh;
+        height: auto;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 375px) {
+    .popup_general {
+        width: 35vh;
+        height: 65vh;
+    }
+
+    .contenedor {
+        width: 45vw;
+        height: auto;
+        padding: 15px;
+    }
+
+    .bottom-top {
+        margin-top: 56.5vh !important
+    }
+}
+
+.margin-space {
+    margin-top: 1.5rem;
+    margin-right: 1rem;
+}

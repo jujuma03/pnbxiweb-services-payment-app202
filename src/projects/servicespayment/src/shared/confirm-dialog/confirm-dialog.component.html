@@ -1,0 +1,29 @@
+<div class="mf7-overflow-hidden mf7-w-full lg:mf7-w-[400px] mf7-h-fit mf7-flex mf7-flex-col mf7-gap-spacing-md lg:mf7-p-spacing-pop padding"
+    tabindex="-1">
+    <div class="mf7-flex mf7-w-full mf7-justify-end">
+        <img (click)="close()" class="mf7-w-[24px] mf7-h-[24px] mf7-cursor-pointer" src='./assets/img/users/close.svg' alt="">
+    </div>
+    <div class="mf7-flex mf7-flex-col mf7-items-center">
+        <img src="./assets/img/other-accounts/warn.svg" alt="">
+    </div>
+    <div class="mf7-flex mf7-w-full mf7-flex-col gap-test mf7-items-center">
+        <div class="mf7-flex mf7-flex-col mf7-gap-spacing-lg mf7-justify-center mf7-w-full mf7-items-center">
+            <div style="line-height: 125%;" class="mf7-font-bold mf7-text-neutral-light06 mf7-w-full mf7-text-center leading mf7-text-md">
+                ¿Está seguro de que desea cancelar el proceso?
+            </div>
+        </div>
+        <div class="font-medium text-base lg:text-lg text-[#A9B0C1] w-full text-center">
+            Se perderá toda la información que has ingresado
+        </div>
+        <div class="mf7-flex mf7-gap-y-4 mf7-w-full mf7-gap-6">
+            <button
+                class="w-full h-[48px] bg-transparent hover:bg-[#FFFFFF] hover:bg-opacity-10 text-[#ffffff] lg:text-neutral-light06 font-bold text-lg rounded-lg border-[1px] border-solid"
+                (click)="close()">No
+            </button>
+            <button
+                class="mf7-w-full mf7-h-[48px] mf7-bg-[#925AF5] hover:mf7-bg-[#A87BF7] mf7-text-neutral-light06 mf7-font-bold mf7-text-xs mf7-rounded-xs mf7-text-center mf7-py-4"
+                (click)="goCancel()">Si
+            </button>
+        </div>
+    </div>
+</div>

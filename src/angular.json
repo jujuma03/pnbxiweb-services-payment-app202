@@ -1,0 +1,173 @@
+{
+	"$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+	"version": 1,
+	"newProjectRoot": "projects",
+	"projects": {
+		"servicespayment": {
+			"projectType": "application",
+			"schematics": {
+				"@schematics/angular:component": {
+					"style": "scss"
+				}
+			},
+			"root": "projects/servicespayment",
+			"sourceRoot": "projects/servicespayment/src",
+			"prefix": "app",
+			"architect": {
+				"build": {
+					"builder": "ngx-build-plus:browser",
+					"options": {
+						"outputPath": "dist/servicespayment",
+						"index": "projects/servicespayment/src/index.html",
+						"polyfills": [
+							"zone.js"
+						],
+						"tsConfig": "projects/servicespayment/tsconfig.app.json",
+						"inlineStyleLanguage": "scss",
+						"assets": [
+							{
+								"glob": "**/*",
+								"input": "projects/servicespayment/public",
+								"output": "."
+							}
+						],
+						"styles": [
+							"projects/servicespayment/src/styles.scss"
+						],
+						"scripts": [],
+						"main": "projects/servicespayment/src/main.ts",
+						"extraWebpackConfig": "projects/servicespayment/webpack.config.js",
+						"commonChunk": false
+					},
+					"configurations": {
+						"prd": {
+							"fileReplacements": [
+								{
+									"replace": "environments/environment.ts",
+									"with": "environments/environment.prd.ts"
+								}
+							],
+							"budgets": [
+								{
+									"type": "initial",
+									"maximumWarning": "500kB",
+									"maximumError": "1MB"
+								},
+								{
+									"type": "anyComponentStyle",
+									"maximumWarning": "2kB",
+									"maximumError": "4kB"
+								}
+							],
+							"outputHashing": "all",
+							"buildOptimizer": true,
+							"optimization": true,
+							"vendorChunk": false,
+							"extractLicenses": true,
+							"sourceMap": false,
+							"namedChunks": true,
+							"aot": true
+						},
+						"qas": {
+							"fileReplacements": [
+								{
+									"replace": "environments/environment.ts",
+									"with": "environments/environment.qas.ts"
+								}
+							],
+							"buildOptimizer": true,
+							"optimization": true,
+							"vendorChunk": false,
+							"extractLicenses": true,
+							"sourceMap": false,
+							"namedChunks": true,
+							"aot": true
+						},
+						"dev": {
+							"fileReplacements": [
+								{
+									"replace": "environments/environment.ts",
+									"with": "environments/environment.dev.ts"
+								}
+							],
+							"buildOptimizer": true,
+							"optimization": true,
+							"vendorChunk": false,
+							"extractLicenses": true,
+							"sourceMap": false,
+							"namedChunks": true,
+							"aot": true
+						},
+						"default": {
+							"fileReplacements": [
+								{
+									"replace": "environments/environment.ts",
+									"with": "environments/environment.ts"
+								}
+							],
+							"buildOptimizer": true,
+							"optimization": true,
+							"vendorChunk": false,
+							"extractLicenses": true,
+							"sourceMap": true,
+							"namedChunks": true,
+							"aot": true
+						}
+					},
+					"defaultConfiguration": "default"
+				},
+				"serve": {
+					"builder": "ngx-build-plus:dev-server",
+					"configurations": {
+						"prd": {
+							"buildTarget": "servicespayment:build:prd"
+						},
+						"qas": {
+							"buildTarget": "servicespayment:build:qas"
+						},
+						"dev": {
+							"buildTarget": "servicespayment:build:dev"
+						},
+						"default": {
+							"buildTarget": "servicespayment:build:default"
+						}
+					},
+					"defaultConfiguration": "default",
+					"options": {
+						"port": 4207,
+						"publicHost": "http://localhost:4207",
+						"extraWebpackConfig": "projects/servicespayment/webpack.config.js",
+						"proxyConfig": "proxy.conf.json"
+					}
+				},
+				"extract-i18n": {
+					"builder": "@angular-devkit/build-angular:extract-i18n"
+				},
+				"test": {
+					"builder": "@angular-devkit/build-angular:karma",
+					"options": {
+						"polyfills": [
+							"zone.js",
+							"zone.js/testing"
+						],
+						"tsConfig": "projects/servicespayment/tsconfig.spec.json",
+						"inlineStyleLanguage": "scss",
+						"assets": [
+							{
+								"glob": "**/*",
+								"input": "projects/servicespayment/public"
+							}
+						],
+						"styles": [
+							"projects/servicespayment/src/styles.scss"
+						],
+						"scripts": []
+					}
+				}
+			}
+		}
+	},
+	"cli": {
+		"analytics": false
+	}
+}

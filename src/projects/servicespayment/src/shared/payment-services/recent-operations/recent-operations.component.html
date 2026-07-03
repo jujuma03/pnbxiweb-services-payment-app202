@@ -1,0 +1,39 @@
+<span *ngIf="!isSearching() && !selectedCategory() && (recentOperationsList() ?? []).length > 0"
+    class="mf7-text-white mf7-font-semibold mf7-text-[20px] mf7-leading-[25px] mf7-tracking-[0.05px] mf7-font-[Lato]">
+    Recientes
+</span>
+
+<div #movementsScrollContainer
+    *ngIf="!isSearching() && !selectedCategory() && (recentOperationsList() ?? []).length > 0"
+    class="mf7-flex mf7-flex-col mf7-items-start mf7-gap-[14px] mf7-w-full mf7-max-h-[58vh] mf7-overflow-y-auto mf7-overflow-x-hidden list_movements mf7-mt-6"
+    id="deta-busqueda">
+    <div *ngFor="let item of recentOperationsList()" class="mf7-flex mf7-flex-col mf7-w-full">
+        <div (click)="goToDetail(item)"
+            class="mf7-flex mf7-items-center mf7-justify-between mf7-w-full mf7-cursor-pointer mf7-gap-[14px]">
+            <div class="mf7-flex mf7-items-center mf7-gap-4 mf7-flex-1">
+                <div class="mf7-flex mf7-flex-col mf7-justify-center mf7-items-center mf7-flex-none">
+                    <img src="./assets/img/server-payment/recent-operations.svg" alt=""
+                        class="mf7-w-[32px] mf7-h-[32px]" />
+                </div>
+
+                <div class="mf7-flex mf7-flex-col mf7-w-full mf7-overflow-hidden">
+                    <span
+                        class="texto-razonsocial mf7-text-white mf7-font-[Lato] mf7-text-[16px] mf7-font-medium mf7-leading-[24px] mf7-tracking-[0.04px] mf7-whitespace-nowrap mf7-overflow-hidden mf7-text-ellipsis">
+                        {{ item.companyName }}
+                    </span>
+                    <span
+                        class="mf7-text-[#A9B0C1] mf7-font-[Lato] mf7-text-[14px] mf7-font-medium mf7-leading-[21px] mf7-tracking-[0.035px]">
+                        {{ item.serviceName }} - {{ item.supplyNumber }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="mf7-flex-none">
+                <img src="/assets/img/faq/nav.svg" alt="Flecha" />
+            </div>
+        </div>
+        <div class="mf7-mt-4 mf7-w-full mf7-bg-[#FFFFFF] mf7-h-[1px] mf7-flex mf7-opacity-10">
+        </div>
+
+    </div>
+</div>

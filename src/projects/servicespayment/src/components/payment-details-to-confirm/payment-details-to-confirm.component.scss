@@ -1,0 +1,134 @@
+.radio-hidden {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.custom-radio {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #d1d5db;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.border-button {
+    border-width: 2px;
+    border-radius: 8px;
+    border-color: rgb(168 123 247 / var(--tw-border-opacity, 1));
+}
+
+.radio-hidden:checked+.custom-radio {
+    border-color: #A87BF7;
+}
+
+.radio-hidden:checked+.custom-radio::after {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background-color: #A87BF7;
+    border-radius: 50%;
+}
+
+.list_movements::-webkit-scrollbar-thumb {
+    background-color: #8C95AB;
+    border: 4px solid transparent;
+    border-radius: 8px;
+    background-clip: padding-box;
+}
+
+.list_movements::-webkit-scrollbar {
+    width: 16px;
+}
+
+.dialog-backdrop-dark {
+    background: #161616e6 !important;
+}
+
+.leading {
+    line-height: 150%;
+}
+
+@media (max-width: 600px) {
+    .icon-account-warning {
+        position: relative;
+        bottom: 3px;
+    }
+}
+
+.currency-input-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 50px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+
+    &:focus-within {
+        border-color: #a87bf7;
+    }
+
+    &.error {
+        border-color: #ff6f8e !important;
+
+        &:focus-within {
+            border-color: #ff6f8e !important;
+        }
+
+        .currency-input-value {
+            color: #ff6f8e !important;
+            caret-color: #ff6f8e;
+        }
+
+        .text-currency {
+            color: #ff6f8e !important;
+        }
+    }
+
+    .currency-symbol {
+        font-size: 24px;
+        font-weight: 600;
+        color: #ffffff;
+        margin-bottom: 0;
+        white-space: nowrap;
+    }
+
+    .currency-input-value {
+        border: none;
+        background: transparent;
+        text-align: center;
+        font-size: 40px;
+        font-weight: 600;
+        outline: none;
+        margin-bottom: 8px;
+        width: 250px;
+        padding: 0;
+        caret-color: #a87bf7;
+    }
+
+    &.disabled {
+        .currency-symbol {
+            color: #8c95ab;
+        }
+
+        .currency-input-value {
+            width: 110px;
+
+            &::placeholder {
+                color: #47567c;
+            }
+        }
+    }
+}
+
+.text-currency {
+    color: #8c95ab;
+    margin-bottom: 10px !important;
+}
+
+.currency-input-value {
+    margin-bottom: 10px;
+}

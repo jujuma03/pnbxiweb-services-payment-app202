@@ -1,0 +1,46 @@
+input:placeholder-shown+label {
+    top: 20px;
+    color: #8C95AB;
+    font-size: 0.875rem;
+}
+
+input:focus+label {
+    top: 10px;
+    color: #a87bf7;
+    font-size: 0.75rem;
+    transition: all 0.2s ease-in-out;
+}
+
+input:not(:placeholder-shown):not(:focus)+label {
+    top: 10px;
+    color: #8C95AB;
+    font-size: 0.75rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.label-input {
+    position: absolute;
+    left: 12px;
+    height: auto;
+    padding-left: 0;
+    padding-right: 0;
+    transition: top 300ms ease, transform 300ms ease;
+}
+
+.max-length {
+    padding-right: 60px;
+}
+
+@media (min-width: 1024px) and (max-width: 1440px) and (max-height: 900px) {
+    .size-laptop {
+        margin-bottom: 120px !important;
+    }
+}
+
+::ng-deep .dialog-backdrop-dark {
+    background: #161616e6 !important;
+}
+
+.custom-mobile-margin {
+    padding-bottom: 150px;
+}

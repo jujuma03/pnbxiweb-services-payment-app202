@@ -1,0 +1,109 @@
+::ng-deep .dialog-backdrop-dark {
+  background: rgba(22, 22, 22, 0.9) !important;
+}
+
+textarea {
+  resize: none;
+  overflow-y: auto;
+}
+
+textarea.input-text {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.height {
+  min-height: 88px;
+  padding-bottom: 30px;
+}
+
+.container-dialog {
+  padding: 16px;
+  max-width: full;
+  max-height: 90dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 1024px) {
+  .container-dialog {
+    padding: 32px;
+    max-width: 502px;
+  }
+
+  .casillas {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 16px;
+    gap: 0.24rem;
+  }
+}
+
+.question-text {
+  color: #d7dce3;
+  font-size: 18px;
+}
+
+.input-text {
+  color: #8c95ab !important;
+  line-height: 18px !important;
+}
+
+button:disabled {
+  background-color: #ffffff1a !important;
+  color: #ffffff80 !important;
+}
+
+.bottom {
+  bottom: 1rem !important;
+}
+
+.height {
+  height: 64px;
+  padding-bottom: 30px;
+}
+
+.casillas {
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  color: #ffffff;
+  width: 24px;
+  height: 24px;
+  font-size: 13px;
+  gap: 0.1rem;
+
+  &:hover {
+    background: #925af5;
+    color: #ffffff;
+  }
+
+  &.selected {
+    background-color: #A87BF7;
+    color: #1c212d;
+  }
+}
+
+.color-modal {
+  background-color: #A87BF7 !important;
+}
+
+.title {
+    color: #FFFFFF;
+}
+
+.probable {
+  color: #FF1E4E
+}
+
+.no-probable {
+  color: #7AC073;
+}
+
+@supports (-webkit-touch-callout: none) {
+  textarea.input-text {
+    font-size: 16px !important;
+  }
+}

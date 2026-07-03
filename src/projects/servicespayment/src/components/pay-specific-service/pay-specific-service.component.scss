@@ -1,0 +1,31 @@
+input:placeholder-shown+label {
+  top: 16px;
+  color: #8C95AB;
+  font-size: 0.875rem;
+}
+
+input:focus+label {
+  top: 10px;
+  color: #a87bf7;
+  font-size: 0.75rem;
+  transition: all 0.2s ease-in-out;
+}
+input:not(:placeholder-shown):not(:focus)+label {
+  top: 10px;
+  color: #8C95AB;
+  font-size: 0.75rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.label-input {
+  position: absolute;
+  left: 12px;
+  height: auto;
+  padding-left: 0;
+  padding-right: 0;
+  transition: top 300ms ease, transform 300ms ease;
+}
+
+.color-red {
+  color: #FF6F8E !important;
+}

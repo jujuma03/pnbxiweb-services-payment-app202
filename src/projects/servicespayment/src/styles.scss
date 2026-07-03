@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&display=swap');
+
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+.list_movements::-webkit-scrollbar-thumb {
+  background-color: #2B303B;
+  border: 4px solid transparent;
+  border-radius: 8px;
+  background-clip: padding-box;
+}
+
+.list_movements::-webkit-scrollbar {
+  width: 16px;
+}
+
+.dialog-backdrop-dark {
+  background-color: #161616e6 !important;
+}

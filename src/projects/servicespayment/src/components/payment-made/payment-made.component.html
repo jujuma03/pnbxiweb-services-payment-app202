@@ -1,0 +1,84 @@
+<div class="mf7-pt-1 mf7-bg-neutral-dark04">
+  <div class="mf7-w-full" id="content-home" style="display: flex; flex-direction: column">
+    <div
+      class="mf7-w-auto mf7-bg-[#FFFFFF] mf7-h-[1px] mf7-hidden lg:mf7-flex mf7-mb-2 mf7-mt-4 mf7-opacity-10 mf7-mx-10">
+    </div>
+    <div
+      class="mf7-flex mf7-flex-col lg:mf7-flex-row mf7-text-white mf7-h-fit lg:mf7-w-full lg:mf7-justify-center mf7-bg-neutral-dark04 lg:mf7-p-0 mf7-z-[21] lg:mf7-gap-[24px] mf7-pb-[97px] lg:mf7-pb-[61px] mf7-px-0">
+      <div
+        class="mf7-w-full lg:mf7-h-[100%] lg:mf7-w-[540px] lg:mf7-pt-spacing-2xl mf7-pt-spacing-md mf7-pr-spacing-md mf7-pb-0 mf7-pl-spacing-md mf7-flex mf7-flex-col mf7-gap-spacing-md lg:mf7-gap-spacing-xl"
+        id="body-transferencia">
+        <div class="mf7-flex mf7-flex-col mf7-items-center mf7-w-full" id="transferencia-exitosa">
+          <svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M70.859 31.9726C68.1042 29.0599 63.5795 28.8291 60.5422 31.4396L38.259 50.6364L34.989 46.8676C32.6539 44.1731 28.607 43.8751 25.9062 46.1961C23.1681 48.5506 22.8482 52.7097 25.1999 55.4587C28.1873 58.959 31.5861 62.9083 32.5168 64.0457C32.9946 64.6291 33.5597 65.1411 34.2162 65.502C35.309 66.1106 36.3893 66.375 37.4571 66.375C38.982 66.375 40.4653 65.8294 41.6328 64.8221L70.4518 40.0014C72.8451 37.9407 73.032 34.2725 70.859 31.9726Z"
+              fill="#20A6FF" />
+            <path
+              d="M26.2499 47.4375C23.644 50.1292 24.7456 53.3254 25.7883 54.2225C25.7883 48.3911 32.2834 45.6996 32.0468 45.6996C31.2125 45.6996 28.7613 45.168 26.2499 47.4375Z"
+              fill="#BEE5FF" />
+            <circle cx="48" cy="48" r="41.6719" stroke="white" stroke-width="1.40625" />
+            <path
+              d="M9.62567 64.4395C6.04937 65.8499 5.93747 69.197 6.22517 70.3291C6.59672 73.9727 13.2923 77.6696 16.1957 73.1002C19.078 68.532 14.6145 62.5 9.62567 64.4395Z"
+              fill="#925AF5" />
+          </svg>
+          <div class="mf7-flex mf7-flex-col mf7-items-center mf7-gap-spacing-sm">
+            <span class="mf7-font-semibold mf7-text-md mf7-text-neutral-light06 mf5-mt-3">Pago de servicio
+              exitoso</span>
+            <span class="mf7-text-2xl mf7-font-semibold mf7-text-neutral-light06">{{ getCurrencyId() }}
+              {{ receiveData()?.payments?.[0]?.amount | number:'1.2-2' }}</span>
+            <span class="mf7-font-regular mf7-text-2xs mf7-text-[#A9B0C1]">{{
+              formatDate(receiveData()?.paymentDate ?? '')
+              }}</span>
+          </div>
+        </div>
+        <div
+          class="mf5-relative mf5-flex mf5-flex-col mf5-w-full mf5-overflow-hidden mf5-rounded-md mf5-bg-light-dark02 mf5-p-spacing-md lg:mf5-p-spacing-lg mf5-gap-spacing-lg lg:mf5-gap-spacing-md mf5-mt-spacing-md lg:mf5-mt-3">
+          <app-banbif-bxi-ui-forms-design [formData]="formData()" />
+          <div class="mf7-flex mf7-flex-col mf7-w-full mf7-gap-spacing-lg mf7-mt-2">
+            <button
+              class="mf7-bg-[#925AF5] mf7-focus:border-interaction-light mf7-focus:border-[3px] mf7-focus:border-solid mf7-focus:bg-interaction-medium mf7-focus:text-neutral-light06 mf7-active:-bg-interaction-medium mf7-hover:bg-interaction-light mf7-hover:text-neutral-light06 mf7-hover:opacity-100 mf7-active:text-neutral-light06 mf7-active:bg-interaction-dark mf7-active:border-0 mf7-text-xs mf7-text-[#ffffff] mf7-font-bold mf7-rounded-xs mf7-border-[0px] mf7-border-solid mf7-w-full mf7-h-[56px] mf7-self-end"
+              id="btnRealizarOtraTransACuenta" (click)="makeOtherPayment()">
+              Realizar otro pago
+            </button>
+            <button
+              class="mf7-bg-transparent mf7-focus:border-[3px] mf7-focus:text-neutral-light06 mf7-active:-bg-interaction-medium mf7-hover:text-neutral-light06 mf7-hover:opacity-100 mf7-active:text-neutral-light06 mf7-hover:bg-[#FFFFFF1A] mf7-text-xs mf7-text-[#ffffff] mf7-font-bold mf7-rounded-xs mf7-border-[0px] mf7-border-solid mf7-w-full mf7-h-[40px] mf7-flex mf7-items-center mf7-justify-center mf7-gap-2"
+              (click)="downloadConstancy()">
+              <img src="./assets/img/transfers/download.svg" alt="" /><span>Descargar constancia</span>
+            </button>
+          </div>
+          <div
+            class="mf7-w-full mf7-flex mf7-bg-[#DFF9FF] lg:mf7-gap-spacing-sm mf7-gap-spacing-xs mf7-items-start lg:mf7-p-[14px] mf7-p-[16px] mf7-rounded-xs">
+            <div class="mf7-flex">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M14.0005 2.33105C20.4448 2.33105 25.6689 7.5552 25.6689 13.9995C25.6689 20.4438 20.4448 25.6679 14.0005 25.6679C7.55618 25.6679 2.33203 20.4438 2.33203 13.9995C2.33203 7.5552 7.55618 2.33105 14.0005 2.33105ZM14.0005 4.08105C8.52268 4.08105 4.08203 8.5217 4.08203 13.9995C4.08203 19.4774 8.52268 23.9179 14.0005 23.9179C19.4784 23.9179 23.9189 19.4774 23.9189 13.9995C23.9189 8.5217 19.4784 4.08105 14.0005 4.08105ZM13.9962 12.2484C14.4392 12.2481 14.8055 12.577 14.8637 13.0041L14.8718 13.1228L14.876 19.5413C14.8763 20.0245 14.4848 20.4167 14.0016 20.4169C13.5586 20.4172 13.1923 20.0882 13.134 19.6612L13.126 19.5425L13.1218 13.1239C13.1216 12.6407 13.513 12.2487 13.9962 12.2484ZM14.001 8.16767C14.6445 8.16767 15.1661 8.68931 15.1661 9.33278C15.1661 9.97624 14.6445 10.4979 14.001 10.4979C13.3576 10.4979 12.836 9.97624 12.836 9.33278C12.836 8.68931 13.3576 8.16767 14.001 8.16767Z"
+                  fill="#4B9AA5"></path>
+              </svg>
+            </div>
+            <span class="mf7-text-[#464B59] mf7-text-[14px]">
+              Se envió una constancia a tu correo registrado. Revisa tus no
+              deseados o spam.
+            </span>
+          </div>
+        </div>
+        <div class="mf7-w-full lg:mf7-py-2 lg:mf7-px-4 lg:mf7-hidden mf7-text-center">
+          <span (click)="goHome()" class="mf7-leading-6 mf7-font-bold mf7-text-2xs mf7-text-interaction-light02">Ir al
+            Inicio</span>
+        </div>
+        <div *ngIf="showSuccessMessage()"
+          class="lg:mf7-w-[540px] mf7-w-[95%] mf7-absolute card-flotante lg:mf7-z-10 mf7-flex lg:mf7-top-[15px] mf7-right-0 mf7-left-0 lg:mf7-right-10 mf7-bg-[#FFFFFF] lg:mf7-gap-spacing-xs mf7-gap-spacing-xs mf7-items-center lg:mf7-py-[20px] lg:mf7-px-4 mf7-p-[16px] mf7-rounded-xs success-message">
+          <div class="mf4-flex">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M15.9993 2.66699C23.3631 2.66699 29.3327 8.63653 29.3327 16.0003C29.3327 23.3641 23.3631 29.3337 15.9993 29.3337C8.63555 29.3337 2.66602 23.3641 2.66602 16.0003C2.66602 8.63653 8.63555 2.66699 15.9993 2.66699ZM15.9993 4.66699C9.74012 4.66699 4.66602 9.7411 4.66602 16.0003C4.66602 22.2595 9.74012 27.3337 15.9993 27.3337C22.2585 27.3337 27.3327 22.2595 27.3327 16.0003C27.3327 9.7411 22.2585 4.66699 15.9993 4.66699ZM14.3327 17.9194L20.2923 11.9599C20.6828 11.5694 21.3159 11.5694 21.7064 11.9599C22.0615 12.3149 22.0937 12.8705 21.8032 13.2619L21.7064 13.3741L15.0397 20.0407C14.6848 20.3958 14.1292 20.4281 13.7377 20.1375L13.6256 20.0407L10.2922 16.7074C9.90172 16.3169 9.90172 15.6838 10.2922 15.2933C10.6473 14.9382 11.2028 14.9059 11.5943 15.1965L11.7065 15.2933L14.3327 17.9194Z"
+                fill="#2E9923"></path>
+            </svg>
+          </div>
+          <span style="word-break: break-word" class="mf4-text-[#464B59] mf4-text-2xs mf4-font-regular mf4-py-1">
+            Tu operación frecuente “{{ additionalData()?.frequentOperationName ?? '' }}”
+            se guardó con éxito.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

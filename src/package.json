@@ -1,0 +1,60 @@
+{
+  "name": "bxipn-servicespayment-mf",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "build-prd": "set ENVIRONMENT=prd&& ng build --aot --configuration prd",
+    "build-qa": "set ENVIRONMENT=qas&& ng build --aot --configuration qas",
+    "build-dev": "set ENVIRONMENT=dev&& ng build --aot --configuration dev",
+    "build:dev": "set ENVIRONMENT=dev&& npm run build -- -c dev",
+    "build:qas": "set ENVIRONMENT=qas&& npm run build -- -c qas",
+    "build:prd": "set ENVIRONMENT=prd&& npm run build -- -c prd",
+    "test": "ng test",
+    "run:all": "node node_modules/@angular-architects/module-federation/src/server/mf-dev-server.js"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular-architects/module-federation": "^18.0.6",
+    "@angular/animations": "^18.2.0",
+    "@angular/cdk": "^18.2.10",
+    "@angular/common": "^18.2.0",
+    "@angular/compiler": "^18.2.0",
+    "@angular/core": "^18.2.0",
+    "@angular/forms": "^18.2.0",
+    "@angular/material": "^18.2.10",
+    "@angular/platform-browser": "^18.2.0",
+    "@angular/platform-browser-dynamic": "^18.2.0",
+    "@angular/router": "^18.2.0",
+    "angular-google-tag-manager": "1.10.0",
+    "autoprefixer": "^10.4.20",
+    "crypto-js": "^4.2.0",
+    "dotenv": "^16.5.0",
+    "html2canvas": "^1.4.1",
+    "jwt-decode": "^4.0.0",
+    "rxjs": "~7.8.0",
+    "tailwindcss": "^3.4.14",
+    "tar": "^7.5.9",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.14.10"
+  },
+  "overrides": {
+    "tar": "^7.5.9",
+    "minimatch": "^10.2.3",
+    "rollup": "^4.59.0",
+    "serialize-javascript": "^7.0.3",
+    "tmp": "^0.2.6",
+    "picomatch": "^4.0.4",
+    "uuid": "^11.1.1"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^18.2.6",
+    "@angular/cli": "^18.2.4",
+    "@angular/compiler-cli": "^18.2.0",
+    "@auth0/auth0-angular": "^2.2.3",
+    "@types/crypto-js": "^4.2.2",
+    "ngx-build-plus": "^18.0.0",
+    "typescript": "~5.5.2"
+  }
+}

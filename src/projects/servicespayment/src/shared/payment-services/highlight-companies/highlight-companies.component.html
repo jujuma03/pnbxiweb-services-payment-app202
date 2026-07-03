@@ -1,0 +1,11 @@
+<ng-container *ngIf="showHighlights()">
+  <span class="mf7-text-white mf7-font-semibold mf7-text-[20px] mf7-leading-[25px] mf7-tracking-[0.05px] mf7-font-[Lato]">
+    Lo más destacado
+  </span>
+  <div class="list_movements mf7-grid mf7-grid-cols-4 mf7-w-full mf7-gap-2 md:mf7-gap-4 mf7-mt-6">
+    <div *ngFor="let item of highLightsCompaniesList()" (click)="handleHighlightService.emit(item)" class="mf7-bg-[#2B2D3C] mf7-rounded-xs mf7-py-3 mf7-px-2 mf7-flex mf7-flex-col mf7-items-center mf7-gap-2 mf7-cursor-pointer mf7-w-full">
+      <img [src]="item.iconPath" alt="{{ item.name }}" class="mf7-w-[32px] mf7-h-[32px] lg:mf7-w-[40px] lg:mf7-h-[40px]" />
+      <span class="mf7-text-white mf7-text-[12px] lg:mf7-text-[16px] mf7-text-center mf7-pt-1">{{ item.name }}</span>
+    </div>
+  </div>
+</ng-container>

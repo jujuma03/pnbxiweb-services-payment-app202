@@ -1,0 +1,11 @@
+.success-message {
+    left: 10px;
+    right: 10px;
+}
+
+@media (min-width: 1024px) {
+    .success-message {
+        right: 30px;
+        left: auto;
+    }
+}

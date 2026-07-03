@@ -1,0 +1,73 @@
+.custom-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #6c6f7f;
+  border-radius: 50%;
+  background-color: transparent;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.custom-radio:checked {
+  border: 2px solid #a88bfe;
+  background-color: #1f2230;
+}
+
+.custom-radio:checked::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background-color: #a88bfe;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.list_movements::-webkit-scrollbar-thumb {
+  background-color: #464b59;
+}
+
+input:placeholder-shown + label {
+  top: 20px;
+  color: #8c95ab;
+  font-size: 0.875rem;
+}
+
+input:focus + label,
+input:not(:placeholder-shown) + label {
+  top: 12px;
+  color: #8c95ab;
+  font-size: 0.75rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.label-input {
+  position: absolute;
+  left: 12px;
+  height: auto;
+  padding-left: 0;
+  padding-right: 0;
+  transition: top 300ms ease, transform 300ms ease;
+}
+
+.select-btn:hover {
+  background-color: #a9a9a94d;
+}
+
+.dropdown-wrapper {
+  position: relative;
+}
+
+.dropdown-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+}

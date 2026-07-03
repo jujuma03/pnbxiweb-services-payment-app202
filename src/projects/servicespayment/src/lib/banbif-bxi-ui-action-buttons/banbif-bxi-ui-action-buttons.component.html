@@ -1,0 +1,24 @@
+<div style="z-index: 1000;"
+    class="mf7-fixed lg:mf7-fixed mf7-bottom-0 mf7-right-0 mf7-flex mf7-flex-col mf7-justify-end mf7-w-full mf7-px-4 mf7-pb-5 lg:mf7-gap-6 lg:mf7-p-0 lg:mf7-mt-16 lg:mf7-px-[10.5rem] lg:mf7-pb-6 mf7-bg-[#141925] padding-custom">
+    <div class="mf7-w-full mf7-bg-[#FFFFFF] mf7-h-[1px] mf7-flex mf7-pb-[1px] mf7-opacity-20"></div>
+    <div [ngClass]="{
+        'mf7-flex-col-reverse': verticalReverse,
+        'lg:mf7-flex-row': true,
+        'mf7-flex': true,
+        'mf7-justify-end': true,
+        'mf7-w-full': true,
+        'mf7-pt-4': true,
+        'mf7-gap-spacing-md': true,
+        'lg:mf7-pt-0': true}">
+        <button
+            class="mf7-h-[56px] mf7-px-4 mf7-py-2 mf7-flex mf7-items-center mf7-justify-center mf7-bg-transparent hover:mf7-bg-light-dark02 active:mf7-bg-light-dark active:mf7-border-neutral-light06 mf7-text-neutral-light06 mf7-font-bold mf7-text-xs mf7-rounded-xs mf7-border-[1px] mf7-border-solid mf7-w-full lg:mf7-w-[258px]"
+            type="button" (click)="onCancel()">
+            Cancelar
+        </button>
+        <button (click)="onConfirm.emit()" [disabled]="disableConfirm"  [ngClass]="disableConfirm ? 'text-disabled' : ''"
+            class="mf7-h-[56px] mf7-px-4 mf7-py-2 mf7-flex mf7-items-center mf7-justify-center mf7-bg-interaction-medium hover:mf7-bg-interaction-light active:mf7-bg-interaction-dark disabled:mf7-bg-light-dark02  mf7-text-neutral-light06 mf7-font-bold mf7-text-xs mf7-rounded-xs mf7-w-full lg:mf7-w-[258px]"
+            type="button">
+            {{ confirmButtonText }}
+        </button>
+    </div>
+</div> 

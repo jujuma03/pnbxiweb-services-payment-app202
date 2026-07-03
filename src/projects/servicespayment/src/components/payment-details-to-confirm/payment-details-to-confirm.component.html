@@ -1,0 +1,219 @@
+<app-banbif-bxi-ui-title [title]="'Pagar servicio'" [hideImage]="true" (goBack)="goBack()"></app-banbif-bxi-ui-title>
+
+<div class="mf7-overflow-y-auto mf7-h-[calc(100vh-100px)] mf7-space-y-6">
+    <div
+        class="mf7-flex mf7-flex-col lg:mf7-flex-row mf7-text-white mf7-h-fit lg:mf7-w-full lg:mf7-justify-center mf7-bg-neutral-dark04 lg:mf7-p-0 mf7-z-[21] lg:mf7-gap-[24px] lg:mf7-px-10 mf7-pb-[97px] lg:mf7-pb-[121px] mf7-px-0">
+        <div class="mf7-w-full mf7-flex mf7-flex-col lg:mf7-gap-[24px] mf7-gap-spacing-md">
+            <div
+                class="mf7-w-full mf7-flex mf7-gap-[24px] lg:mf7-flex-row mf7-flex-col mf7-bg-[#141925] lg:mf7-p-0 mf7-pl-4 mf7-pr-4">
+                <div class="mf7-flex mf7-flex-col mf7-w-full lg:mf7-w-1/2 mf7-gap-spacing-lg">
+                    <div class="mf7-flex mf7-flex-col mf7-items-center mf7-text-center mf7-gap-1">
+                        <h2 class="mf7-text-white mf7-text-sm lg:mf7-text-md mf7-font-semibold">
+                            {{ receiveDataFromDebts()?.serviceCompanyName || ''}}
+                        </h2>
+                        <p class="mf7-text-neutral-light02 lg:mf7-text-xs mf7-text-2xs mf7-mt-2">
+                            {{ receiveDataFromDebts()?.paymentNoData ? receiveDataFromDebts()?.clientNameNoData :
+                            receiveDataFromDebts()?.clientName || '' | titlecase }}
+                        </p>
+                        <p class="mf7-text-neutral-light02 lg:mf7-text-xs mf7-text-2xs mf7-mt-[3px]">
+                            {{ receiveDataFromDebts()?.supplyNumber || ''}}
+                        </p>
+                    </div>
+
+                    <div class="mf7-flex mf7-flex-col mf7-gap-spacing-md">
+                        <div
+                            class="mf7-relative mf7-flex mf7-flex-col mf7-w-full mf7-h-auto mf7-bg-light-dark02 mf7-p-spacing-lg mf7-rounded-xs mf7-top-1 mf7-gap-spacing-lg">
+                            <app-banbif-bxi-ui-forms-design [formData]="formData()" />
+                        </div>
+                    </div>
+                    <span *ngIf="receiveDataFromDebts()?.paymentNoData"
+                        class="mf7-text-2xs mf7-font-regular">Monto</span>
+                    <form *ngIf="receiveDataFromDebts()?.paymentNoData" [formGroup]="form"
+                        class="currency-input-wrapper" [ngClass]="{ 'error': errorMessageAmount }">
+                        <span style="margin-bottom: 10px;"
+                            [ngClass]="{ 'mf7-text-[#FF6F8E]': errorMessageAmount, 'mf7-text-white': !errorMessageAmount && hasAmount, 'text-currency': !errorMessageAmount && !hasAmount }"
+                            class="text-currency mf7-text-2xl mf7-font-semibold">
+                            {{ receiveDataFromDebts()?.currency}}</span>
+                        <input appAdjustWidth appNumberFormatter inputmode="decimal" formControlName="amount"
+                            (keydown.enter)="closeKeyboard()" (blur)="formatAmount()"
+                            class="currency-input-value {{ errorMessageAmount ? 'mf7-text-[#FF6F8E]' : 'mf7-text-white' }}"
+                            type="text" placeholder="0.00" (keypress)="allowOnlyNumbers($event)">
+                    </form>
+                    <div *ngIf="errorMessageAmount" class="mf4-flex mf4-gap-1 mf4-items-center mf4-mt-[-15px]">
+                        <img src="./assets/img/loan/warn-red.svg" alt="" class="mf7-w-5 mf7-h-5">
+                        <p class="mf4-text-4xs mf4-text-[#FF6F8E]">
+                            {{ errorMessageAmount }}
+                        </p>
+                    </div>
+
+                    <div class="mf7-flex mf7-flex-col mf7-gap-2">
+                        <div *ngIf="products() && products().length > 0 && !allProductsInvalid()" class="mf7-relative">
+                            <span class="mf7-text-2xs mf7-font-regular">Desde</span>
+                            <button #dropdownButton (click)="toggleDropdown()"
+                                [ngClass]="{ 'mf7-h-[86px]': selectedAccountList(),'border-button': isDropdownVisible() }"
+                                class="mf7-flex mf7-bg-[#ffffff1a] mf7-rounded-xs mf7-w-full mf7-h-[56px] mf7-px-3 mf7-justify-between mf7-gap-spacing-md mf7-items-center mf7-mt-4">
+                                <div class="mf7-flex mf7-w-2/3 mf7-flex-col mf7-gap-spacing-2xs mf7-text-start">
+                                    <span *ngIf="selectedAccountList(); else defaultText"
+                                        class="mf7-text-2xs lg:mf7-text-xs mf7-font-regular mf7-text-neutral-light06">{{
+                                        selectedAccountList()?.descripcion }}</span>
+                                    <span *ngIf="selectedAccountList()"
+                                        class="mf7-font-regular mf7-text-3xs lg:mf7-text-2xs mf7-text-neutral-light02">
+                                        {{ selectedAccountList()?.cuenta?.numero }}
+                                    </span>
+                                    <ng-template #defaultText>
+                                        <span [ngClass]="{
+                                            'mf7-text-neutral-light': !isDropdownVisible()}"
+                                            class="mf7-font-regular mf7-text-3xs lg:mf7-text-2xs">Selecciona
+                                            un medio de pago</span>
+                                    </ng-template>
+                                </div>
+                                <div *ngIf="selectedAccountList()"
+                                    class="mf7-flex mf7-items-center mf7-justify-end mf7-w-1/3 mf7-text-2xs lg:mf7-text-xs mf7-font-bold">
+                                    <span class="mf7-text-end" *ngIf="selectedAccountList()?.currencyId === 604">
+                                        S/ {{ selectedAccountList()?.totalSoles |
+                                        number:'1.2-2'}}
+                                    </span>
+                                    <span class="mf7-text-end" *ngIf="selectedAccountList()?.currencyId === 840">
+                                        US$ {{ selectedAccountList()?.totalDolares |
+                                        number:'1.2-2'}}
+                                    </span>
+                                </div>
+                                <img [src]="isDropdownVisible() ? '/assets/img/products/arrow-top.svg': '/assets/img/products/arrow-bottom.svg'"
+                                    alt="Desplegar" class="w-[24px] h-[24px]" />
+                            </button>
+
+
+                            <div #dropdownPanel *ngIf="isDropdownVisible()"
+                                [ngClass]="{ 'mf7-top-[100px]': selectedAccountList() }" style="margin-bottom: 20px;"
+                                class="mf7-max-h-[230px] mf7-overflow-y-auto mf7-static mf7-flex-col mf7-top-[64px] mf7-w-full mf7-bg-light-dark02 mf7-px-4 mf7-rounded-xs mf7-z-10 mf7-mt-3 list_movements">
+
+                                <div *ngIf="products().length > 0">
+                                    <div *ngFor="let item of products(); let i = index">
+                                        <div [ngClass]="{
+                                                'mf7-cursor-pointer': canSelect(item),
+                                                'mf7-cursor-default': !canSelect(item)
+                                                }"
+                                            class="mf7-flex mf7-gap-spacing-md mf7-my-spacing-xs mf7-rounded-sm mf7-py-3"
+                                            (click)="canSelect(item) && selectedAccount(item)">
+                                            <label [ngClass]="{
+                                                'opacity-50': (item.productTypeId === 1 || item.productTypeId === 2) && item.productStatus !== 'A', 
+                                                'mf7-cursor-default': (item.productTypeId === 1 || item.productTypeId === 2) && item.productStatus !== 'A',
+                                                'cursor-pointer': item.productStatus === 'A'}"
+                                                class="mf7-relative mf7-flex mf7-items-start mf7-h-fit">
+                                                <input class="mf7-sr-only mf7-peer"
+                                                    [disabled]="(item.productTypeId === 1 || item.productTypeId === 2) && item.productStatus !== 'A'"
+                                                    type="radio" name="option"
+                                                    [checked]="selectedAccountList()?.cuenta?.numero === item.cuenta.numero">
+
+                                                <div
+                                                    class="mf7-w-6 mf7-h-6 mf7-rounded-full mf7-border-2 mf7-border-gray-400 peer-checked:mf7-border-[#A87BF7] peer-checked:mf7-bg-[#A87BF7] peer-checked:mf7-ring-2 peer-checked:mf7-ring-[#141925] mf7-ring-inset mf7-transition-all">
+                                                </div>
+                                            </label>
+
+                                            <div class="mf7-flex mf7-flex-col mf7-w-2/3 mf7-gap-spacing-2xs">
+                                                <span
+                                                    [ngClass]="{'opacity-50': (item.productTypeId === 1 || item.productTypeId === 2) && item.productStatus !== 'A'}"
+                                                    class="mf7-text-2xs mf7-font-regular mf7-text-neutral-light06">
+                                                    {{ item.descripcion }}
+                                                </span>
+                                                <span
+                                                    [ngClass]="{'opacity-50': (item.productTypeId === 1 || item.productTypeId === 2) && item.productStatus !== 'A'}"
+                                                    class="mt-2 mf7-font-regular mf7-text-3xs mf7-text-neutral-light02">
+                                                    {{ item.cuenta.numero }}
+                                                </span>
+                                                <span
+                                                    *ngIf="(item.productTypeId === 1 || item.productTypeId === 2) && item.productStatus !== 'A'"
+                                                    (click)="showModalActiveAccount()"
+                                                    class="mf7-cursor-pointer mf7-text-2xs mf7-font-bold mf7-text-interaction-light02 mf7-pt-2 mf7-w-fit">
+                                                    Activa tu cuenta
+                                                </span>
+                                            </div>
+
+                                            <div [ngClass]="{'opacity-50': (item.productTypeId === 1 || item.productTypeId === 2) && item.productStatus !== 'A'}"
+                                                class="mf7-flex mf7-items-center mf7-justify-end mf7-w-1/3 mf7-text-2xs mf7-font-bold">
+                                                <span class="mf7-text-end" *ngIf="item.currencyId === 604">
+                                                    S/ {{ item.totalSoles | number:'1.2-2'}}
+                                                </span>
+                                                <span class="mf7-text-end" *ngIf="item.currencyId === 840">
+                                                    US$ {{ item.totalDolares | number:'1.2-2'}}
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Separador entre los items -->
+                                        <div *ngIf="i < products.length - 1"
+                                            class="mf7-w-full mf7-bg-[#FFFFFF] mf7-h-[1px] mf7-flex mf7-opacity-20">
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div *ngIf="productsLoaded">
+                            <div *ngIf="!products() || products().length === 0">
+                                <div
+                                    class="mf4-w-full mf4-flex mf4-items-start mf4-gap-[8px] lg:mf4-gap-[12px] mf4-bg-feedback-info-lightest mf4-px-[16px] mf4-py-[16px] lg:mf4-py-[20px] mf4-rounded-xs">
+                                    <img class="mf4-w-[28px] mf4-h-[28px] icon-account-warning"
+                                        src="./assets/img/contact/info-turquoise.svg" alt="">
+                                    <p class="mf4-text-3xs mf4-text-neutral-dark02 lg:mf4-text-2xs">
+                                        Necesitas tener por lo menos una cuenta para realizar esta operación.
+                                    </p>
+                                </div>
+                                <div (click)="onOpenAccount()"
+                                    class="mf4-mt-5 mf4-flex mf4-items-center mf4-border-2 mf4-border-dashed mf4-border-purple-400 mf4-rounded-sm mf4-p-4 mf4-bg-gray-900 mf4-cursor-pointer">
+                                    <div
+                                        class="mf4-flex mf4-items-center mf4-justify-center mf4-w-10 mf4-h-10 mf4-bg-purple-500 mf4-rounded-full">
+                                        <span class="mf4-text-white mf4-text-xl mf4-font-bold">+</span>
+                                    </div>
+                                    <span
+                                        class="mf4-ml-4 mf4-text-white mf4-font-medium mf4-text-3xs lg:mf4-text-2xs">Abre
+                                        tu
+                                        cuenta</span>
+                                </div>
+                            </div>
+
+                            <div *ngIf="allProductsInvalid()">
+                                <div
+                                    class="mf4-w-full mf4-flex mf4-items-start mf4-gap-[8px] lg:mf4-gap-[12px] mf4-bg-feedback-info-lightest mf4-px-[16px] mf4-py-[16px] lg:mf4-py-[20px] mf4-rounded-xs">
+                                    <img class="mf4-w-[28px] mf4-h-[28px]" src="./assets/img/contact/info-turquoise.svg"
+                                        alt="">
+                                    <p class="mf4-text-3xs mf4-text-neutral-dark02 lg:mf4-text-2xs">
+                                        Necesitas tener por lo menos una cuenta en soles activa para realizar esta
+                                        operación
+                                    </p>
+                                </div>
+                                <div
+                                    class="mf4-w-full mf4-gap-[8px] lg:mf4-gap-[12px] mf4-bg-light-dark02 mf4-px-[16px] mf4-py-[16px] lg:mf4-py-[20px] mf4-rounded-xs mf4-mt-[24px] lg:mf4-mt-[16px]">
+                                    <p class="mf4-text-3xs mf4-text-neutral-light06 lg:mf4-text-2xs">
+                                        Activa tu cuenta
+                                    </p>
+                                    <p class="mf4-text-3xs mf4-text-neutral-light04 lg:mf4-text-2xs mf4-mt-1 leading">
+                                        Estás a un paso de activar tu cuenta. Visita nuestra oficina más cercana a ti y
+                                        actívala.</p>
+                                    <p (click)="showModalActiveAccount()"
+                                        class="mf4-text-interaction-light02 mf4-font-bold mf4-mt-1 mf4-cursor-pointer mf7-w-fit">
+                                        Ubícanos
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div *ngIf="errorMessage()" class="mf7-flex mf7-gap-1 mf7-items-start">
+                            <img src="./assets/img/loan/warn-red.svg" alt="" class="mf7-w-5 mf7-h-5">
+                            <p class="mf7-text-4xs mf7-text-[#FF6F8E] mf7-mt-[3px]">
+                                {{errorMessage()}}
+                            </p>
+                        </div>
+                        <div *ngIf="exchangeRateText() && selectedAccountList()?.productTypeId !== 3"
+                            class="mf7-text-2xs mf7-text-center mf7-font-regular mf7-text-neutral-light03">Tipo de
+                            cambio: {{ exchangeRateText() | number:'1.4-4' }}</div>
+                    </div>
+                </div>
+                <div style="padding-bottom: 100px;" class="mf7-w-full lg:mf7-w-1/2 mf7-gap-spacing-md lg:mf7-p-0 ">
+                    <app-banbif-bxi-ui-message [message]="getMessage()" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<app-banbif-bxi-ui-action-buttons [disableConfirm]="disableConfirm" (onConfirm)="btnContinue()" />

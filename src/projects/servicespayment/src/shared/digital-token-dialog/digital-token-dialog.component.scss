@@ -1,0 +1,147 @@
+.token-container {
+    width: 100%;
+    background-color: #2D323E;
+    height: fit-content;
+    border-radius: 0.375rem;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+}
+
+.token-section {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.token-img {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+}
+
+.token-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.token-header-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #FFFFFF;
+}
+
+.token-header-subtitle {
+    font-size: 14px;
+    color: #A9B0C1;
+}
+
+.token-inputs-container {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.token-input {
+    text-align: center;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 1);
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    outline: none;
+}
+
+.token-numbers {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.key-btn {
+    width: 100%;
+    height: 50px;
+    font-size: 18px;
+    color: white;
+    border: 1px solid;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.key-btn:hover,
+.token-button:hover {
+    border-radius: 8px;
+}
+
+.token-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    height: 50px;
+    width: 100%;
+}
+
+
+
+.token-button-secondary {
+    width: fit-content;
+    font-size: 16px;
+    line-height: 1rem;
+    padding-top: 12px;
+    cursor: pointer;
+    color: #925AF5;
+    font-weight: 700;
+}
+
+.button-primary {
+    width: 100%;
+    height: 56px;
+    background-color: #925AF5;
+    color: #ffffff;
+    font-weight: 700;
+    border-radius: 8px;
+    font-size: 18px;
+    line-height: 1.125rem;
+}
+
+button:disabled {
+    background-color: #424651;
+    cursor: default;
+    opacity: 0.6;
+}
+
+@media (min-width: 1024px) {
+
+    .token-container {
+        width: 438px;
+        padding: 40px;
+    }
+}
+
+.dialog-backdrop-dark-none {
+    background-color: transparent !important;
+}
+
+@media (max-width: 1024px) {
+    .token-inputs-container {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+
+    .token-container {
+        gap: 5px;
+    }
+}
+
+::ng-deep .dialog-backdrop-dark {
+    background: #161616e6 !important;
+}

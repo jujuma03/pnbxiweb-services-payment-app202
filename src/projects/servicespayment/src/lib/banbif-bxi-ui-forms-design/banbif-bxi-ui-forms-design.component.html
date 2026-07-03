@@ -1,0 +1,28 @@
+<div class="mf7-flex mf7-flex-col mf7-gap-spacing-md">
+  <ng-container *ngFor="let item of formData">
+    <div *ngIf="item.visible !== false" class="grid-position">
+      <div class="mf7-font-regular lg:mf7-text-xs mf7-text-2xs">
+        <ng-container
+          *ngIf="item.label === 'Código de operación'; else normalLabel"
+        >
+          <span class="block lg:hidden"> Código de<br />operación </span>
+          <span class="hidden lg:flex"> Código de operación </span>
+        </ng-container>
+        <ng-template #normalLabel>
+          {{ item.label }}
+        </ng-template>
+      </div>
+      <div>
+        <div class="mf7-font-bold lg:mf7-text-xs mf7-text-2xs mf7-text-end break-all">
+          {{ item.value }}
+        </div>
+        <div
+          *ngIf="item.extraValue"
+          class="mf7-font-regular mf7-text-3xs lg:mf7-text-2xs mf7-text-neutral-light02 mf7-text-end spacing"
+        >
+          {{ item.extraValue }}
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>
